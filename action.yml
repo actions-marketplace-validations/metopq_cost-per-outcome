@@ -1,0 +1,31 @@
+name: "Cost Per Outcome FinOps Gate"
+description: "Compute outcome-based AI agent unit economics from JSONL execution ledgers and enforce max cost-per-outcome budgets in CI."
+author: "Rashid (metopq)"
+branding:
+  icon: "dollar-sign"
+  color: "green"
+inputs:
+  ledger:
+    description: "Path to the JSONL execution ledger file."
+    required: true
+  max_cpo:
+    description: "Maximum allowed cost per successful outcome in USD."
+    required: false
+    default: ""
+  format:
+    description: "Output format: markdown or json."
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - name: Run cost-per-outcome analysis
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: |
+        ARGS=("${{ inputs.ledger }}" --format "${{ inputs.format }}")
+        if [ -n "${{ inputs.max_cpo }}" ]; then
+          ARGS+=(--max-cpo "${{ inputs.max_cpo }}")
+        fi
+        python3 -m cost_per_outcome.cli "${ARGS[@]}"
