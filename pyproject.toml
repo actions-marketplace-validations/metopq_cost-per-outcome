@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cost-per-outcome"
+version = "0.1.0"
+description = "Outcome-based AI FinOps ledger: tracks token spend divided by accepted outcomes, retry waste, and agent ROI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Rashid", email = "metopq@users.noreply.github.com"}]
+keywords = ["finops", "ai-agents", "cost-optimization", "tokens", "roi", "python"]
+dependencies = []
+
+[project.scripts]
+cost-per-outcome = "cost_per_outcome.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cost_per_outcome*"]
